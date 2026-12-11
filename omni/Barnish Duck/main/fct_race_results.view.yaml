@@ -26,19 +26,17 @@ dimensions:
   driver_id:
     format: ID
 
-  race_laps:
-    #This description was pulled from dbt.
-    description: Number of laps completed in the race. Renamed from `laps` so Omni
-      Content Validator can show downstream blast radius.
-
   laps:
-    sql: ${race_laps}
+    sql: ${laps_completed}
 
   nationality:
     sql: ${driver_nationality}
 
   points:
     sql: ${championship_points_total}
+
+  laps_completed:
+    description: Number of laps completed in the race. Renamed from `race_laps`.
 
 measures:
   count:
